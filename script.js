@@ -2,7 +2,7 @@
   "use strict";
 
   const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const languageKey = "gianfrancoPortfolioLanguage";
   const mobileBreakpoint = 820;
@@ -12,14 +12,12 @@
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
-  // Change only the direct text node so icons and nested spans remain intact.
   function setDirectText(element, value) {
-    const textNode = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
-    if (textNode) {
-      textNode.nodeValue = value;
-    } else {
-      element.insertBefore(document.createTextNode(value), element.firstChild);
-    }
+    const node = Array.from(element.childNodes).find((child) =>
+      child.nodeType === Node.TEXT_NODE && child.textContent.trim()
+    );
+    if (node) node.nodeValue = value;
+    else if (!element.children.length) element.textContent = value;
   }
 
   function setupLanguage() {
@@ -28,31 +26,27 @@
 
     let language = "es";
     try {
-      const stored = localStorage.getItem(languageKey);
-      if (stored === "es" || stored === "en") language = stored;
-    } catch (_) {}
+      const saved = localStorage.getItem(languageKey);
+      if (saved === "es" || saved === "en") language = saved;
+    } catch (_) { /* Storage may be disabled by the browser. */ }
 
-    const applyLanguage = (nextLanguage) => {
-      language = nextLanguage === "en" ? "en" : "es";
-
-      $$("[data-es][data-en]").forEach((element) => {
+    const apply = (next) => {
+      language = next === "en" ? "en" : "es";
+      $$('[data-es][data-en]').forEach((element) => {
         setDirectText(element, element.dataset[language]);
       });
-
       document.documentElement.lang = language;
       button.textContent = language === "es" ? "EN" : "ES";
-      button.setAttribute("aria-label", language === "es" ? "Switch to English" : "Cambiar a español");
-
+      button.setAttribute("aria-label", language === "es" ? "Cambiar idioma a inglés" : "Change language to Spanish");
       const menuButton = $("#menuToggle");
-      if (menuButton && !$("#nav")?.classList.contains("open")) {
+      if (menuButton && menuButton.getAttribute("aria-expanded") !== "true") {
         menuButton.setAttribute("aria-label", language === "es" ? "Abrir menú" : "Open menu");
       }
-
       try { localStorage.setItem(languageKey, language); } catch (_) {}
     };
 
-    button.addEventListener("click", () => applyLanguage(language === "es" ? "en" : "es"));
-    applyLanguage(language);
+    button.addEventListener("click", () => apply(language === "es" ? "en" : "es"));
+    apply(language);
   }
 
   function setupMobileMenu() {
@@ -60,14 +54,13 @@
     const nav = $("#nav");
     if (!button || !nav) return;
 
-    const closeMenu = () => {
+    const close = () => {
       nav.classList.remove("open");
       button.setAttribute("aria-expanded", "false");
       button.setAttribute("aria-label", document.documentElement.lang === "en" ? "Open menu" : "Abrir menú");
       button.textContent = "☰";
     };
-
-    const openMenu = () => {
+    const open = () => {
       nav.classList.add("open");
       button.setAttribute("aria-expanded", "true");
       button.setAttribute("aria-label", document.documentElement.lang === "en" ? "Close menu" : "Cerrar menú");
@@ -75,37 +68,22 @@
     };
 
     button.setAttribute("aria-controls", "nav");
-    button.addEventListener("click", () => {
-      nav.classList.contains("open") ? closeMenu() : openMenu();
-    });
-
-    $$('a[href^="#"]', nav).forEach((link) => link.addEventListener("click", closeMenu));
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
-    });
+    button.addEventListener("click", () => nav.classList.contains("open") ? close() : open());
+    $$('a[href^="#"]', nav).forEach((link) => link.addEventListener("click", close));
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
     document.addEventListener("click", (event) => {
-      if (nav.classList.contains("open") && !nav.contains(event.target) && !button.contains(event.target)) {
-        closeMenu();
-      }
+      if (nav.classList.contains("open") && !nav.contains(event.target) && !button.contains(event.target)) close();
     });
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > mobileBreakpoint) closeMenu();
-    }, { passive: true });
+    window.addEventListener("resize", () => { if (window.innerWidth > mobileBreakpoint) close(); }, { passive: true });
   }
 
   function setupReveal() {
     const targets = $$(".section-block, .skill-card, .project-feature, .concept-card, .timeline-item, .education-card, .cert-card, .contact-panel");
+    if (!targets.length) return;
     if (reducedMotion || !("IntersectionObserver" in window)) {
       targets.forEach((element) => element.classList.add("visible"));
       return;
     }
-
-    targets.forEach((element, index) => {
-      element.classList.add("reveal");
-      if (element.matches(".skill-card, .concept-card, .cert-card")) {
-        element.style.transitionDelay = `${Math.min(index % 4, 3) * 65}ms`;
-      }
-    });
 
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
@@ -113,28 +91,30 @@
         entry.target.classList.add("visible");
         currentObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -28px 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
 
-    targets.forEach((element) => observer.observe(element));
+    targets.forEach((element) => {
+      element.classList.add("reveal");
+      observer.observe(element);
+    });
   }
 
   function setupActiveNavigation() {
     const links = $$("#nav a[href^='#']");
     const sections = links.map((link) => $(link.getAttribute("href"))).filter(Boolean);
-    if (!("IntersectionObserver" in window) || !sections.length) return;
+    if (!sections.length || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        links.forEach((link) => {
-          if (link.getAttribute("href") === `#${entry.target.id}`) {
-            link.setAttribute("aria-current", "location");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
+      const visible = entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (!visible.length) return;
+      const activeId = visible[0].target.id;
+      links.forEach((link) => {
+        const active = link.getAttribute("href") === `#${activeId}`;
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-32% 0px -58% 0px", threshold: 0 });
+    }, { rootMargin: "-28% 0px -62% 0px", threshold: [0, 0.1, 0.25] });
 
     sections.forEach((section) => observer.observe(section));
   }
@@ -142,11 +122,24 @@
   function setupBackToTop() {
     const button = $(".back-top");
     if (!button) return;
-    const update = () => button.classList.toggle("is-visible", window.scrollY > 500);
-    window.addEventListener("scroll", update, { passive: true });
+    let ticking = false;
+    const update = () => {
+      button.classList.toggle("is-visible", window.scrollY > 450);
+      button.setAttribute("aria-hidden", String(window.scrollY <= 450));
+      button.tabIndex = window.scrollY > 450 ? 0 : -1;
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }, { passive: true });
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
     update();
   }
-
 
   function initialize() {
     updateYear();
