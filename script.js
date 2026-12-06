@@ -141,6 +141,37 @@
     update();
   }
 
+  function setupHeroParallax() {
+    const scene = $(".hero-tech-scene");
+    if (!scene || reducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
+
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const move = (event) => {
+      const rect = scene.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        scene.style.setProperty("--pointer-x", `${pointerX * 5}px`);
+        scene.style.setProperty("--pointer-y", `${pointerY * 5}px`);
+        frame = 0;
+      });
+    };
+
+    const reset = () => {
+      scene.style.setProperty("--pointer-x", "0px");
+      scene.style.setProperty("--pointer-y", "0px");
+    };
+
+    scene.addEventListener("pointermove", move, { passive: true });
+    scene.addEventListener("pointerleave", reset, { passive: true });
+  }
+
   function initialize() {
     updateYear();
     setupLanguage();
@@ -148,6 +179,7 @@
     setupReveal();
     setupActiveNavigation();
     setupBackToTop();
+    setupHeroParallax();
   }
 
   if (document.readyState === "loading") {
