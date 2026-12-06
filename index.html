@@ -1,1145 +1,150 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Gianfranco Chavez Chunga | Ingeniería de Sistemas, Cybersecurity, DevSecOps, IoT, Arduino, Python e Inteligencia Artificial.">
-  <meta name="theme-color" content="#080e19">
-  <meta name="author" content="Gianfranco Chavez Chunga">
-
-  <meta property="og:title" content="Gianfranco Chavez | Technology & Cybersecurity">
-  <meta property="og:description" content="Portafolio profesional de Ingeniería, Ciberseguridad, DevSecOps, IoT e Inteligencia Artificial.">
-  <meta property="og:type" content="website">
-
-  <title>Gianfranco Chavez | Cybersecurity & Technology</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="Portafolio profesional de Gianfranco Chavez: ingeniería de sistemas, inteligencia artificial, desarrollo de software, ciberseguridad e IoT.">
+  <title>Gianfranco Chavez | Cyber AI Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-
 <body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <canvas id="cyberCanvas" aria-hidden="true"></canvas>
 
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="ambient ambient-three"></div>
-
-  <!-- HEADER -->
   <header class="site-header">
-
-    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+    <a class="brand" href="#inicio" aria-label="Gianfranco Chavez, inicio">
       <span class="brand-mark">GC</span>
-      <span>GIANFRANCO<span class="brand-dot">.</span></span>
+      <span class="brand-name">GIANFRANCO<small>CHAVEZ</small></span>
     </a>
-
     <nav class="nav" id="nav" aria-label="Navegación principal">
-
-      <a href="#sobre-mi" data-es="Perfil" data-en="Profile">Perfil</a>
-
-      <a href="#skills" data-es="Competencias" data-en="Skills">Competencias</a>
-
+      <a href="#inicio" data-es="Inicio" data-en="Home">Inicio</a>
+      <a href="#sobre-mi" data-es="Sobre mí" data-en="About">Sobre mí</a>
+      <a href="#skills" data-es="Habilidades" data-en="Skills">Habilidades</a>
+      <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
       <a href="#experiencia" data-es="Experiencia" data-en="Experience">Experiencia</a>
-
-      <a href="#formacion" data-es="Formación" data-en="Education">Formación</a>
-
-      <a href="#certificaciones" data-es="Certificaciones" data-en="Certifications">Certificaciones</a>
-
-      <a href="#contacto" class="nav-contact" data-es="Contacto ↗" data-en="Contact ↗">Contacto ↗</a>
-
+      <a href="#formacion" data-es="Educación" data-en="Education">Educación</a>
+      <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
     </nav>
-
     <div class="header-actions">
-
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Change language">
-        EN
-      </button>
-
-      <button class="menu-toggle" id="menuToggle" type="button"
-        aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-        ☰
-      </button>
-
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
     </div>
-
   </header>
 
   <main>
-
-    <!-- HERO -->
     <section class="hero section-wrap" id="inicio">
-
       <div class="hero-copy">
-
-        <div class="availability">
-          <span class="pulse"></span>
-          <span data-es="PORTAFOLIO PROFESIONAL" data-en="PROFESSIONAL PORTFOLIO">
-            PORTAFOLIO PROFESIONAL
-          </span>
-        </div>
-
-        <p class="eyebrow"
-          data-es="INGENIERÍA · SEGURIDAD · INNOVACIÓN"
-          data-en="ENGINEERING · SECURITY · INNOVATION">
-          INGENIERÍA · SEGURIDAD · INNOVACIÓN
-        </p>
-
-        <h1>
-          <span class="heading-white"
-            data-es="Construyendo tecnología."
-            data-en="Building technology.">
-            Construyendo tecnología.
-          </span>
-          <br>
-          <span data-es="Protegiendo el futuro."
-            data-en="Securing the future.">
-            Protegiendo el futuro.
-          </span>
-        </h1>
-
-        <p class="hero-role">
-          SYSTEMS ENGINEERING
-          <span>/</span>
-          CYBERSECURITY
-          <span>/</span>
-          DEVSECOPS
-        </p>
-
-        <p class="hero-description"
-          data-es="Soy Gianfranco Chavez Chunga, egresado de Ingeniería de Sistemas e Informática, con orientación hacia la ciberseguridad, DevSecOps, desarrollo de software, infraestructura tecnológica e Internet de las Cosas (IoT). Me interesa diseñar, desarrollar e integrar soluciones que conecten software, hardware y seguridad."
-          data-en="I am Gianfranco Chavez Chunga, a Systems and Computer Engineering graduate focused on cybersecurity, DevSecOps, software development, IT infrastructure and the Internet of Things (IoT). I am interested in designing, developing and integrating solutions that connect software, hardware and security.">
-
-          Soy Gianfranco Chavez Chunga, egresado de Ingeniería de Sistemas e Informática, con orientación hacia la ciberseguridad, DevSecOps, desarrollo de software, infraestructura tecnológica e Internet de las Cosas (IoT). Me interesa diseñar, desarrollar e integrar soluciones que conecten software, hardware y seguridad.
-
-        </p>
-
+        <div class="eyebrow"><span class="status-dot"></span><span data-es="PORTAFOLIO · CYBER AI EXPERIENCE" data-en="PORTFOLIO · CYBER AI EXPERIENCE">PORTAFOLIO · CYBER AI EXPERIENCE</span></div>
+        <p class="hero-kicker" data-es="INGENIERÍA · INTELIGENCIA ARTIFICIAL · INNOVACIÓN" data-en="ENGINEERING · ARTIFICIAL INTELLIGENCE · INNOVATION">INGENIERÍA · INTELIGENCIA ARTIFICIAL · INNOVACIÓN</p>
+        <h1>Gianfranco<br><span>Chavez</span></h1>
+        <h2 data-es="Ingeniero de Sistemas e Informática" data-en="Systems and Computer Engineer">Ingeniero de Sistemas e Informática</h2>
+        <p class="hero-description" data-es="Desarrollo soluciones digitales que conectan tecnología, automatización e inteligencia artificial. Exploro ideas, construyo herramientas y convierto problemas en sistemas útiles." data-en="I build digital solutions connecting technology, automation and artificial intelligence. I explore ideas, create tools and turn problems into useful systems.">Desarrollo soluciones digitales que conectan tecnología, automatización e inteligencia artificial. Exploro ideas, construyo herramientas y convierto problemas en sistemas útiles.</p>
         <div class="hero-actions">
-
-          <a class="button button-primary" href="#experiencia">
-            <span data-es="Conocer mi trayectoria" data-en="Explore my experience">
-              Conocer mi trayectoria
-            </span>
-            <span>↘</span>
-          </a>
-
-          <a class="button button-ghost" href="#contacto">
-            <span data-es="Contactarme" data-en="Connect with me">
-              Contactarme
-            </span>
-          </a>
-
+          <a class="button button-primary" href="#proyectos" data-es="Explorar proyectos" data-en="Explore projects">Explorar proyectos <span>↗</span></a>
+          <a class="button button-outline" href="https://www.linkedin.com/in/gianfrancochavez/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
         </div>
-
-        <div class="hero-meta">
-          <span>⌖ PERÚ</span>
-          <span data-es="Mejora continua" data-en="Continuous improvement">
-            Mejora continua
-          </span>
-          <span data-es="Seguridad desde el diseño" data-en="Security by design">
-            Seguridad desde el diseño
-          </span>
-        </div>
-
+        <div class="hero-meta"><span>PYTHON</span><i></i><span>AI SYSTEMS</span><i></i><span>CYBERSECURITY</span><i></i><span>IoT</span></div>
       </div>
-
-      <!-- HERO VISUAL -->
-      <div class="hero-visual" aria-label="Representación visual de tecnología y ciberseguridad">
-
-        <div class="visual-grid"></div>
-
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
-        <div class="orbit orbit-c"></div>
-
-        <div class="tech-core">
-
-          <div class="core-top">
-            <span>TECHNOLOGY CORE</span>
-            <span class="core-status">● ACTIVE</span>
-          </div>
-
-          <div class="core-symbol">
-
-            <svg viewBox="0 0 120 140" role="img" aria-label="Escudo de seguridad">
-              <path
-                d="M60 7 105 24v38c0 31-19 54-45 70C34 116 15 93 15 62V24L60 7Z"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="3"/>
-
-              <path
-                d="m39 69 14 14 29-33"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="5"
-                stroke-linecap="round"
-                stroke-linejoin="round"/>
-            </svg>
-
-          </div>
-
-          <div class="core-bottom">
-            <span>SECURITY</span>
-            <span>SOFTWARE</span>
-            <span>HARDWARE</span>
-          </div>
-
-        </div>
-
-        <div class="float-chip chip-top">
-          <span>⌘</span> DEVSECOPS
-        </div>
-
-        <div class="float-chip chip-left">
-          <span>⌁</span> INTERNET OF THINGS
-        </div>
-
-        <div class="float-chip chip-bottom">
-          <span>⬡</span> CYBERSECURITY
-        </div>
-
+      <div class="hero-visual" aria-label="Ilustración futurista de una inteligencia artificial humanoide y circuitos electrónicos">
+        <div class="visual-frame"><img src="assets/ai-humanoid-hero.png" alt="Rostro humanoide de inteligencia artificial con circuitos y una placa electrónica luminosa" fetchpriority="high"></div>
+        <div class="hud hud-top"><span class="hud-pulse"></span> NEURAL INTERFACE <b>ONLINE</b></div>
+        <div class="hud hud-bottom"><span>CORE / 01</span><span>AI + ELECTRONICS</span></div>
+        <div class="floating-chip chip-a">MACHINE<br>LEARNING</div>
+        <div class="floating-chip chip-b">PCB<br>DESIGN</div>
       </div>
-
-      <div class="scroll-cue">
-        <span data-es="DESCUBRE MI PERFIL" data-en="DISCOVER MY PROFILE">
-          DESCUBRE MI PERFIL
-        </span>
-        <span>↓</span>
-      </div>
-
+      <div class="hero-bottomline"><span>01 / DIGITAL PROFILE</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
-    <!-- PROFILE -->
+    <section class="signal-strip" aria-label="Áreas de trabajo">
+      <div><span>⌘</span> <b>AI & MACHINE LEARNING</b></div><div><span>⌁</span> <b>SOFTWARE ENGINEERING</b></div><div><span>▦</span> <b>PCB & IoT CONCEPTS</b></div><div><span>◇</span> <b>CYBERSECURITY</b></div>
+    </section>
+
     <section class="section-wrap section-block" id="sobre-mi">
-
-      <div class="section-label">
-        <span>01 / PROFILE</span>
-        <span class="line"></span>
+      <div class="section-heading"><div><p class="section-label">01 — PROFILE</p><h2 data-es="Tecnología con propósito." data-en="Technology with purpose.">Tecnología con propósito.</h2></div><p class="section-intro" data-es="Una mirada que combina pensamiento analítico, curiosidad técnica y construcción práctica." data-en="A perspective combining analytical thinking, technical curiosity and hands-on building.">Una mirada que combina pensamiento analítico, curiosidad técnica y construcción práctica.</p></div>
+      <div class="about-grid">
+        <div class="about-copy"><p data-es="Soy egresado de Ingeniería de Sistemas e Informática por la Universidad Tecnológica del Perú. Mi experiencia integra soporte y operaciones TI, análisis de procesos, automatización y administración de herramientas empresariales." data-en="I am a graduate in Systems and Computer Engineering from Universidad Tecnológica del Perú. My experience combines IT support and operations, process analysis, automation and enterprise tools administration.">Soy egresado de Ingeniería de Sistemas e Informática por la Universidad Tecnológica del Perú. Mi experiencia integra soporte y operaciones TI, análisis de procesos, automatización y administración de herramientas empresariales.</p><p data-es="En paralelo, desarrollo proyectos personales relacionados con asistentes de IA local, programación, electrónica e IoT. Me interesa comprender cómo funcionan las tecnologías y llevarlas de la idea al prototipo." data-en="Alongside this, I develop personal projects involving local AI assistants, programming, electronics and IoT. I enjoy understanding how technologies work and taking them from idea to prototype.">En paralelo, desarrollo proyectos personales relacionados con asistentes de IA local, programación, electrónica e IoT. Me interesa comprender cómo funcionan las tecnologías y llevarlas de la idea al prototipo.</p><a class="text-link" href="https://www.linkedin.com/in/gianfrancochavez/" target="_blank" rel="noopener noreferrer">Conectar en LinkedIn ↗</a></div>
+        <div class="about-console"><div class="console-top"><span>GCH / SYSTEM PROFILE</span><span class="live-indicator">● ACTIVE</span></div><div class="console-code"><p><i>const</i> profile = {</p><p class="indent">focus: <em>"AI & Engineering"</em>,</p><p class="indent">mindset: <em>"Build · Test · Improve"</em>,</p><p class="indent">interests: [<em>"IoT"</em>, <em>"Cybersecurity"</em>, <em>"Automation"</em>]</p><p>};</p></div><div class="console-footer"><span>CREATIVE ENGINEERING</span><span>v.2026</span></div></div>
       </div>
-
-      <div class="intro-grid">
-
-        <div>
-          <p class="eyebrow" data-es="SOBRE MÍ" data-en="ABOUT ME">
-            SOBRE MÍ
-          </p>
-
-          <h2
-            data-es="Ingeniería con visión de seguridad e innovación."
-            data-en="Engineering with a vision for security and innovation.">
-            Ingeniería con visión de seguridad e innovación.
-          </h2>
-        </div>
-
-        <div class="intro-text">
-
-          <p
-            data-es="Soy un profesional orientado a la tecnología, la resolución de problemas y la mejora continua. Mi experiencia en entornos empresariales me ha permitido desarrollar competencias en soporte de aplicaciones, análisis de incidencias, administración de sistemas, gestión de requerimientos y acompañamiento a usuarios."
-            data-en="I am a technology-oriented professional focused on problem-solving and continuous improvement. My experience in business environments has helped me develop skills in application support, incident analysis, systems administration, requirements management and user support.">
-
-            Soy un profesional orientado a la tecnología, la resolución de problemas y la mejora continua. Mi experiencia en entornos empresariales me ha permitido desarrollar competencias en soporte de aplicaciones, análisis de incidencias, administración de sistemas, gestión de requerimientos y acompañamiento a usuarios.
-
-          </p>
-
-          <p
-            data-es="Complemento esta experiencia con formación en ciberseguridad, programación y administración de sistemas. También me interesa la electrónica aplicada, la creación y programación de placas, los microcontroladores y la integración de dispositivos inteligentes mediante tecnologías IoT."
-            data-en="I complement this experience with training in cybersecurity, programming and systems administration. I am also interested in applied electronics, board design and programming, microcontrollers and the integration of smart devices through IoT technologies.">
-
-            Complemento esta experiencia con formación en ciberseguridad, programación y administración de sistemas. También me interesa la electrónica aplicada, la creación y programación de placas, los microcontroladores y la integración de dispositivos inteligentes mediante tecnologías IoT.
-
-          </p>
-
-          <p
-            data-es="Busco seguir creciendo en equipos tecnológicos donde pueda aportar criterio técnico, responsabilidad, capacidad de aprendizaje y compromiso con la seguridad y la calidad."
-            data-en="I aim to continue growing in technology teams where I can contribute technical judgment, responsibility, learning ability and a commitment to security and quality.">
-
-            Busco seguir creciendo en equipos tecnológicos donde pueda aportar criterio técnico, responsabilidad, capacidad de aprendizaje y compromiso con la seguridad y la calidad.
-
-          </p>
-
-          <a class="text-link"
-            href="https://www.linkedin.com/in/gianfrancochavez/"
-            target="_blank"
-            rel="noopener noreferrer">
-            LinkedIn profesional <span>↗</span>
-          </a>
-
-        </div>
-
-      </div>
-
     </section>
 
-    <!-- SKILLS -->
     <section class="section-wrap section-block" id="skills">
-
-      <div class="section-label">
-        <span>02 / TECHNICAL SKILLS</span>
-        <span class="line"></span>
-      </div>
-
-      <div class="section-heading">
-
-        <div>
-          <p class="eyebrow" data-es="COMPETENCIAS" data-en="CORE COMPETENCIES">
-            COMPETENCIAS
-          </p>
-
-          <h2
-            data-es="Tecnologías y áreas de especialización."
-            data-en="Technologies and areas of expertise.">
-            Tecnologías y áreas de especialización.
-          </h2>
-        </div>
-
-        <p
-          data-es="Conocimientos y herramientas desarrollados mediante formación, experiencia profesional y práctica tecnológica."
-          data-en="Knowledge and tools developed through education, professional experience and hands-on technology practice.">
-
-          Conocimientos y herramientas desarrollados mediante formación, experiencia profesional y práctica tecnológica.
-
-        </p>
-
-      </div>
-
+      <div class="section-heading"><div><p class="section-label">02 — CAPABILITIES</p><h2 data-es="Áreas de exploración" data-en="Areas of exploration">Áreas de exploración</h2></div><p class="section-intro" data-es="Conocimientos y áreas de práctica que conectan software, infraestructura y sistemas inteligentes." data-en="Knowledge and practice areas connecting software, infrastructure and intelligent systems.">Conocimientos y áreas de práctica que conectan software, infraestructura y sistemas inteligentes.</p></div>
       <div class="skills-grid">
-
-        <article class="skill-card">
-          <div class="skill-top">
-            <span class="skill-icon">⬡</span>
-            <span>01</span>
-          </div>
-
-          <h3>Cybersecurity</h3>
-
-          <p
-            data-es="Seguridad de la información, evaluación de amenazas y fundamentos de auditoría."
-            data-en="Information security, threat assessment and auditing fundamentals.">
-            Seguridad de la información, evaluación de amenazas y fundamentos de auditoría.
-          </p>
-
-          <div class="tags">
-            <span>ISO/IEC 27001</span>
-            <span>Ethical Hacking</span>
-            <span>Cyber Threat Management</span>
-            <span>Hardening</span>
-            <span>Risk Management</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-top">
-            <span class="skill-icon">⌘</span>
-            <span>02</span>
-          </div>
-
-          <h3>DevSecOps & Automation</h3>
-
-          <p
-            data-es="Integración de seguridad, automatización y calidad en los procesos tecnológicos."
-            data-en="Security integration, automation and quality across technology processes.">
-            Integración de seguridad, automatización y calidad en los procesos tecnológicos.
-          </p>
-
-          <div class="tags">
-            <span>Git</span>
-            <span>CI/CD Fundamentals</span>
-            <span>Secure SDLC</span>
-            <span>Python Scripting</span>
-            <span>Testing</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-top">
-            <span class="skill-icon">⟨/⟩</span>
-            <span>03</span>
-          </div>
-
-          <h3>Software Development</h3>
-
-          <p
-            data-es="Programación, desarrollo de scripts y construcción de soluciones informáticas."
-            data-en="Programming, scripting and development of software solutions.">
-            Programación, desarrollo de scripts y construcción de soluciones informáticas.
-          </p>
-
-          <div class="tags">
-            <span>Python</span>
-            <span>MySQL</span>
-            <span>Programming Logic</span>
-            <span>APIs</span>
-            <span>AI-assisted Development</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-top">
-            <span class="skill-icon">⌁</span>
-            <span>04</span>
-          </div>
-
-          <h3>IoT & Electronics</h3>
-
-          <p
-            data-es="Interés y práctica en prototipado electrónico, programación de microcontroladores e integración de hardware y software."
-            data-en="Interest and hands-on practice in electronic prototyping, microcontroller programming and hardware-software integration.">
-            Interés y práctica en prototipado electrónico, programación de microcontroladores e integración de hardware y software.
-          </p>
-
-          <div class="tags">
-            <span>Arduino</span>
-            <span>Microcontrollers</span>
-            <span>Electronic Prototyping</span>
-            <span>Sensors</span>
-            <span>Hardware Integration</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-top">
-            <span class="skill-icon">▣</span>
-            <span>05</span>
-          </div>
-
-          <h3>IT Infrastructure & Support</h3>
-
-          <p
-            data-es="Administración de entornos tecnológicos, soporte de aplicaciones y resolución de incidencias."
-            data-en="Technology environment administration, application support and incident resolution.">
-            Administración de entornos tecnológicos, soporte de aplicaciones y resolución de incidencias.
-          </p>
-
-          <div class="tags">
-            <span>Windows</span>
-            <span>Linux</span>
-            <span>Odoo ERP</span>
-            <span>Spring Salud ERP</span>
-            <span>QlikView</span>
-            <span>IT Support</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-top">
-            <span class="skill-icon">✳</span>
-            <span>06</span>
-          </div>
-
-          <h3>Artificial Intelligence & Data</h3>
-
-          <p
-            data-es="Exploración de inteligencia artificial, automatización inteligente y análisis de información."
-            data-en="Exploration of artificial intelligence, intelligent automation and data analysis.">
-            Exploración de inteligencia artificial, automatización inteligente y análisis de información.
-          </p>
-
-          <div class="tags">
-            <span>Local AI</span>
-            <span>LLM</span>
-            <span>Power BI</span>
-            <span>Excel</span>
-            <span>Data Analysis</span>
-          </div>
-        </article>
-
+        <article class="skill-card"><span class="skill-icon">⌘</span><p class="card-index">01 / INTELLIGENCE</p><h3>AI & Machine Learning</h3><p data-es="Asistentes locales, integración de modelos, Python y automatización inteligente." data-en="Local assistants, model integration, Python and intelligent automation.">Asistentes locales, integración de modelos, Python y automatización inteligente.</p><div class="mini-tags"><span>Python</span><span>LLM</span><span>Ollama</span></div></article>
+        <article class="skill-card"><span class="skill-icon">⌁</span><p class="card-index">02 / DEVELOPMENT</p><h3>Software & Automation</h3><p data-es="Programación, scripts, lógica de sistemas, pruebas y mejora de procesos." data-en="Programming, scripts, system logic, testing and process improvement.">Programación, scripts, lógica de sistemas, pruebas y mejora de procesos.</p><div class="mini-tags"><span>Python</span><span>Git</span><span>APIs</span></div></article>
+        <article class="skill-card"><span class="skill-icon">▦</span><p class="card-index">03 / HARDWARE</p><h3>IoT & Electronics</h3><p data-es="Exploración de microcontroladores, sensores, actuadores y prototipado electrónico." data-en="Exploration of microcontrollers, sensors, actuators and electronic prototyping.">Exploración de microcontroladores, sensores, actuadores y prototipado electrónico.</p><div class="mini-tags"><span>Arduino</span><span>PCB</span><span>Sensors</span></div></article>
+        <article class="skill-card"><span class="skill-icon">◇</span><p class="card-index">04 / SECURITY</p><h3>Cybersecurity</h3><p data-es="Fundamentos de seguridad, gestión de amenazas, auditoría ISO 27001 y hacking ético." data-en="Security fundamentals, threat management, ISO 27001 auditing and ethical hacking.">Fundamentos de seguridad, gestión de amenazas, auditoría ISO 27001 y hacking ético.</p><div class="mini-tags"><span>ISO 27001</span><span>Linux</span><span>Ethical Hacking</span></div></article>
+        <article class="skill-card"><span class="skill-icon">⌗</span><p class="card-index">05 / INFRASTRUCTURE</p><h3>IT Infrastructure</h3><p data-es="Soporte técnico, administración de usuarios, permisos, aplicaciones y entornos Windows/Linux." data-en="Technical support, user administration, permissions, applications and Windows/Linux environments.">Soporte técnico, administración de usuarios, permisos, aplicaciones y entornos Windows/Linux.</p><div class="mini-tags"><span>Windows</span><span>Linux</span><span>Odoo</span></div></article>
+        <article class="skill-card"><span class="skill-icon">⌬</span><p class="card-index">06 / DATA</p><h3>Data & Business Tools</h3><p data-es="Gestión y validación de datos, herramientas empresariales, Excel, Power BI y QlikView." data-en="Data management and validation, enterprise tools, Excel, Power BI and QlikView.">Gestión y validación de datos, herramientas empresariales, Excel, Power BI y QlikView.</p><div class="mini-tags"><span>SQL</span><span>Power BI</span><span>QlikView</span></div></article>
       </div>
-
-      <div class="skills-note">
-        <span class="note-icon">i</span>
-
-        <p
-          data-es="Las competencias representan áreas de conocimiento y práctica. No todas corresponden a experiencia laboral especializada o certificaciones profesionales."
-          data-en="These competencies represent areas of knowledge and practice. Not all of them correspond to specialized professional experience or professional certifications.">
-
-          Las competencias representan áreas de conocimiento y práctica. No todas corresponden a experiencia laboral especializada o certificaciones profesionales.
-
-        </p>
-      </div>
-
     </section>
 
-    <!-- EXPERIENCE -->
+    <section class="section-wrap section-block projects-section" id="proyectos">
+      <div class="section-heading"><div><p class="section-label">03 — SELECTED WORK</p><h2 data-es="Ideas que toman forma." data-en="Ideas taking shape.">Ideas que toman forma.</h2></div><p class="section-intro" data-es="Proyectos personales y conceptos visuales. Los bocetos de hardware se presentan como exploraciones de diseño, no como productos certificados." data-en="Personal projects and visual concepts. Hardware sketches are presented as design explorations, not certified products.">Proyectos personales y conceptos visuales. Los bocetos de hardware se presentan como exploraciones de diseño, no como productos certificados.</p></div>
+      <article class="project-feature"><div class="project-copy"><p class="card-index">PROJECT / 001 · PERSONAL AI</p><div class="project-title-row"><h3>Ximena AI</h3><span class="project-status">IN DEVELOPMENT</span></div><p data-es="Asistente de inteligencia artificial local desarrollado en Python, con arquitectura modular, memoria persistente, herramientas y un sistema de evolución supervisada mediante experimentos aislados, validación y control de cambios." data-en="A local AI assistant built in Python, featuring modular architecture, persistent memory, tools and a supervised evolution system using isolated experiments, validation and change control.">Asistente de inteligencia artificial local desarrollado en Python, con arquitectura modular, memoria persistente, herramientas y un sistema de evolución supervisada mediante experimentos aislados, validación y control de cambios.</p><div class="mini-tags"><span>Python</span><span>Local AI</span><span>SQLite</span><span>Sandbox</span></div><span class="project-footnote">ARCHITECTURE · MEMORY · SAFETY · EVOLUTION</span></div><div class="project-art ai-art"><div class="ai-orbit orbit-one"></div><div class="ai-orbit orbit-two"></div><div class="ai-core">X</div><span class="art-label art-label-top">NEURAL CORE</span><span class="art-label art-label-bottom">LOCAL INTELLIGENCE / 01</span></div></article>
+      <div class="concept-grid">
+        <article class="concept-card"><div class="pcb-art pcb-one" aria-hidden="true"><svg viewBox="0 0 360 220"><g class="pcb-lines"><path d="M15 45H95V80H130V35H215V70H330M15 170H70V130H120V185H250V145H345M55 10V65H90V110H165V155H205V205M280 10V55H245V100H300V190"/><path d="M20 105H65V85H110M250 35V90H210V120H160"/></g><rect x="132" y="73" width="90" height="72" rx="8"/><rect x="151" y="91" width="52" height="36" rx="4"/><g class="pcb-pads"><circle cx="95" cy="80" r="4"/><circle cx="215" cy="70" r="4"/><circle cx="70" cy="130" r="4"/><circle cx="250" cy="145" r="4"/><circle cx="280" cy="55" r="4"/><circle cx="300" cy="190" r="4"/></g></svg><span>PCB / AI MODULE</span></div><div class="concept-info"><p class="card-index">CONCEPT / 002</p><h3 data-es="Módulo de IA embebida" data-en="Embedded AI module">Módulo de IA embebida</h3><p data-es="Boceto conceptual de una placa para integrar procesamiento, conectividad y sensores." data-en="Concept sketch of a board integrating processing, connectivity and sensors.">Boceto conceptual de una placa para integrar procesamiento, conectividad y sensores.</p></div></article>
+        <article class="concept-card"><div class="pcb-art pcb-two" aria-hidden="true"><svg viewBox="0 0 360 220"><g class="pcb-lines"><path d="M20 30H100V65H145V35H325M20 190H90V155H130V185H280V145H340M55 10V95H105V125H155V205M300 10V65H265V100H315V190"/><path d="M15 115H75V95H130M235 35V80H205V125H170"/></g><rect x="132" y="70" width="94" height="80" rx="10"/><circle cx="179" cy="110" r="24"/><circle cx="179" cy="110" r="10"/><g class="pcb-pads"><circle cx="100" cy="65" r="4"/><circle cx="325" cy="35" r="4"/><circle cx="90" cy="155" r="4"/><circle cx="280" cy="145" r="4"/><circle cx="265" cy="100" r="4"/><circle cx="75" cy="95" r="4"/></g></svg><span>SENSOR ARRAY / IoT</span></div><div class="concept-info"><p class="card-index">CONCEPT / 003</p><h3 data-es="Sistema inteligente IoT" data-en="Intelligent IoT system">Sistema inteligente IoT</h3><p data-es="Exploración de distribución de sensores, microcontrolador y buses de comunicación." data-en="Exploration of sensor layout, microcontroller and communication buses.">Exploración de distribución de sensores, microcontrolador y buses de comunicación.</p></div></article>
+        <article class="concept-card"><div class="pcb-art pcb-three" aria-hidden="true"><svg viewBox="0 0 360 220"><g class="pcb-lines"><path d="M20 50H90V85H125V35H240V75H340M20 175H85V135H120V185H260V145H340M55 10V70H105V115H160V200M300 10V55H260V105H315V195"/><path d="M15 110H65V90H125M245 35V90H210V130H165"/></g><rect x="125" y="70" width="110" height="82" rx="9"/><path d="M145 90H215M145 105H215M145 120H195" class="pcb-lines"/><g class="pcb-pads"><circle cx="90" cy="85" r="4"/><circle cx="240" cy="75" r="4"/><circle cx="85" cy="135" r="4"/><circle cx="260" cy="145" r="4"/><circle cx="260" cy="105" r="4"/></g></svg><span>EDGE COMPUTING / PCB</span></div><div class="concept-info"><p class="card-index">CONCEPT / 004</p><h3 data-es="Controlador electrónico" data-en="Electronic controller">Controlador electrónico</h3><p data-es="Boceto de una tarjeta de control para automatización y adquisición de datos." data-en="Sketch of a control board for automation and data acquisition.">Boceto de una tarjeta de control para automatización y adquisición de datos.</p></div></article>
+      </div>
+    </section>
+
     <section class="section-wrap section-block" id="experiencia">
-
-      <div class="section-label">
-        <span>03 / PROFESSIONAL EXPERIENCE</span>
-        <span class="line"></span>
-      </div>
-
-      <div class="section-heading">
-
-        <div>
-          <p class="eyebrow" data-es="TRAYECTORIA" data-en="CAREER">
-            TRAYECTORIA
-          </p>
-
-          <h2 data-es="Experiencia profesional." data-en="Professional experience.">
-            Experiencia profesional.
-          </h2>
-        </div>
-
-        <p
-          data-es="Experiencia en soporte, sistemas empresariales, operaciones tecnológicas y servicios por proyecto."
-          data-en="Experience in support, enterprise systems, technology operations and project-based services.">
-
-          Experiencia en soporte, sistemas empresariales, operaciones tecnológicas y servicios por proyecto.
-
-        </p>
-
-      </div>
-
+      <div class="section-heading"><div><p class="section-label">04 — EXPERIENCE</p><h2 data-es="Experiencia profesional" data-en="Professional experience">Experiencia profesional</h2></div><p class="section-intro" data-es="Experiencia en soporte, operaciones, sistemas empresariales y gestión de información." data-en="Experience in support, operations, enterprise systems and information management.">Experiencia en soporte, operaciones, sistemas empresariales y gestión de información.</p></div>
       <div class="timeline">
-
-        <!-- PROYECTO CONFIDENCIAL -->
-        <article class="timeline-item">
-
-          <div class="timeline-marker"></div>
-
-          <div class="experience-card">
-
-            <div class="experience-meta">
-              <span class="experience-date"
-                data-es="NOV. 2026 — ENE. 2027"
-                data-en="NOV. 2026 — JAN. 2027">
-                NOV. 2026 — ENE. 2027
-              </span>
-            </div>
-
-            <h3
-              data-es="Servicio profesional por proyecto"
-              data-en="Project-based Professional Services">
-              Servicio profesional por proyecto
-            </h3>
-
-            <h4
-              data-es="Proyecto confidencial"
-              data-en="Confidential Project">
-              Proyecto confidencial
-            </h4>
-
-            <p
-              data-es="Contratado bajo modalidad de servicio por proyecto, con una duración de tres meses. Por motivos de confidencialidad, los datos de la organización y los detalles específicos del proyecto se mantienen reservados."
-              data-en="Engaged under a project-based service contract for a three-month period. Due to confidentiality requirements, the organization and specific project details remain undisclosed.">
-
-              Contratado bajo modalidad de servicio por proyecto, con una duración de tres meses. Por motivos de confidencialidad, los datos de la organización y los detalles específicos del proyecto se mantienen reservados.
-
-            </p>
-
-            <div class="tags">
-              <span>Project-based Contract</span>
-              <span>Confidential Project</span>
-              <span>Professional Services</span>
-            </div>
-
-          </div>
-
-        </article>
-
-        <!-- SANNA -->
-        <article class="timeline-item">
-
-          <div class="timeline-marker"></div>
-
-          <div class="experience-card">
-
-            <div class="experience-meta">
-              <span class="experience-date"
-                data-es="NOV. 2025 — OCT. 2026"
-                data-en="NOV. 2025 — OCT. 2026">
-                NOV. 2025 — OCT. 2026
-              </span>
-            </div>
-
-            <h3 data-es="Analista Front Office" data-en="Front Office Analyst">
-              Analista Front Office
-            </h3>
-
-            <h4>
-              Sistemas de Administración Hospitalaria S.A.C. — SANNA Clínica El Golf
-            </h4>
-
-            <p
-              data-es="Responsable del monitoreo y soporte de los módulos de Spring Salud ERP, QlikView y otras herramientas de negocio. Analicé y documenté requerimientos de mejora e incidencias, coordiné alternativas de solución con equipos internos y proveedores, y participé en las pruebas e implementación de mejoras para garantizar la continuidad y correcta operación de los sistemas."
-              data-en="Responsible for monitoring and supporting Spring Salud ERP modules, QlikView and other business tools. Analyzed and documented improvement requests and incidents, coordinated solutions with internal teams and vendors, and participated in testing and implementation to ensure system continuity and proper operation.">
-
-              Responsable del monitoreo y soporte de los módulos de Spring Salud ERP, QlikView y otras herramientas de negocio. Analicé y documenté requerimientos de mejora e incidencias, coordiné alternativas de solución con equipos internos y proveedores, y participé en las pruebas e implementación de mejoras para garantizar la continuidad y correcta operación de los sistemas.
-
-            </p>
-
-            <div class="tags">
-              <span>Spring Salud ERP</span>
-              <span>QlikView</span>
-              <span>Application Support</span>
-              <span>Incident Management</span>
-              <span>Testing</span>
-              <span>Requirements Analysis</span>
-            </div>
-
-          </div>
-
-        </article>
-
-        <!-- WAYRA -->
-        <article class="timeline-item">
-
-          <div class="timeline-marker"></div>
-
-          <div class="experience-card">
-
-            <div class="experience-meta">
-              <span class="experience-date">MAY. 2025 — AGO. 2025</span>
-            </div>
-
-            <h3 data-es="Asistente de Sistemas" data-en="IT Systems Assistant">
-              Asistente de Sistemas
-            </h3>
-
-            <h4>WAYRA ST Servicios Generales S.A.C.</h4>
-
-            <p
-              data-es="Administración de usuarios, permisos y controles de acceso en Windows, Linux y Odoo ERP. Atención de incidencias mediante herramientas de tickets y cumplimiento de SLA. Desarrollo de scripts en Python para automatizar tareas administrativas, instalación y actualización de aplicaciones corporativas y colaboración en actividades de continuidad del negocio (BCP) y controles de seguridad TI."
-              data-en="Managed users, permissions and access controls in Windows, Linux and Odoo ERP. Handled incidents through ticketing tools and SLA processes. Developed Python scripts to automate administrative tasks, installed and updated business applications, and supported business continuity (BCP) activities and IT security controls.">
-
-              Administración de usuarios, permisos y controles de acceso en Windows, Linux y Odoo ERP. Atención de incidencias mediante herramientas de tickets y cumplimiento de SLA. Desarrollo de scripts en Python para automatizar tareas administrativas, instalación y actualización de aplicaciones corporativas y colaboración en actividades de continuidad del negocio (BCP) y controles de seguridad TI.
-
-            </p>
-
-            <div class="tags">
-              <span>Windows</span>
-              <span>Linux</span>
-              <span>Odoo ERP</span>
-              <span>Python</span>
-              <span>IT Support</span>
-              <span>BCP</span>
-              <span>SLA</span>
-            </div>
-
-          </div>
-
-        </article>
-
-        <!-- UTP -->
-        <article class="timeline-item">
-
-          <div class="timeline-marker"></div>
-
-          <div class="experience-card">
-
-            <div class="experience-meta">
-              <span class="experience-date">ABR. 2024 — OCT. 2024</span>
-            </div>
-
-            <h3 data-es="Asistente de Aula / Operaciones" data-en="Classroom / Operations Assistant">
-              Asistente de Aula / Operaciones
-            </h3>
-
-            <h4>Universidad Tecnológica del Perú — Escuela de Postgrado</h4>
-
-            <p
-              data-es="Apoyo a los procesos académicos y administrativos mediante la gestión de información y herramientas institucionales como PeopleSoft. Participación en el análisis de datos operativos y en actividades de automatización de procesos y soporte a la operación tecnológica."
-              data-en="Supported academic and administrative processes through information management and institutional tools such as PeopleSoft. Participated in operational data analysis, process automation activities and technology operations support.">
-
-              Apoyo a los procesos académicos y administrativos mediante la gestión de información y herramientas institucionales como PeopleSoft. Participación en el análisis de datos operativos y en actividades de automatización de procesos y soporte a la operación tecnológica.
-
-            </p>
-
-            <div class="tags">
-              <span>PeopleSoft</span>
-              <span>Operations</span>
-              <span>Data Management</span>
-              <span>Process Automation</span>
-            </div>
-
-          </div>
-
-        </article>
-
-        <!-- INETUM -->
-        <article class="timeline-item">
-
-          <div class="timeline-marker"></div>
-
-          <div class="experience-card">
-
-            <div class="experience-meta">
-              <span class="experience-date">AGO. 2023 — ENE. 2024</span>
-            </div>
-
-            <h3 data-es="Digitador" data-en="Data Entry Specialist">
-              Digitador
-            </h3>
-
-            <h4>Inetum España, S.A. — Sucursal en Perú</h4>
-
-            <p
-              data-es="Procesamiento y validación de información confidencial, aplicando controles de calidad, consistencia e integridad de datos y cumpliendo los procedimientos operativos y estándares de protección de información del proyecto."
-              data-en="Processed and validated confidential information, applying data quality, consistency and integrity controls while following project procedures and information protection standards.">
-
-              Procesamiento y validación de información confidencial, aplicando controles de calidad, consistencia e integridad de datos y cumpliendo los procedimientos operativos y estándares de protección de información del proyecto.
-
-            </p>
-
-            <div class="tags">
-              <span>Data Validation</span>
-              <span>Data Quality</span>
-              <span>Information Security</span>
-              <span>Data Management</span>
-            </div>
-
-          </div>
-
-        </article>
-
+        <article class="timeline-item"><div class="timeline-date">NOV 2026 — ENE 2027</div><div class="experience-card"><div class="experience-meta"><span>PROYECTO CONFIDENCIAL</span><span class="current-tag">CONTRATO</span></div><h3 data-es="Servicio profesional por proyecto" data-en="Professional project engagement">Servicio profesional por proyecto</h3><h4 data-es="Proyecto confidencial" data-en="Confidential project">Proyecto confidencial</h4><p data-es="Participación en un proyecto bajo contrato de prestación de servicios por un periodo de tres meses. Por acuerdo de confidencialidad, no se publican el nombre de la organización ni los detalles operativos del proyecto." data-en="Engaged in a project under a three-month professional services contract. Due to confidentiality, the organization name and operational details are not disclosed.">Participación en un proyecto bajo contrato de prestación de servicios por un periodo de tres meses. Por acuerdo de confidencialidad, no se publican el nombre de la organización ni los detalles operativos del proyecto.</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">NOV 2025 — OCT 2026</div><div class="experience-card"><div class="experience-meta"><span>SANNA · CLÍNICA EL GOLF</span></div><h3>Analista Front Office</h3><h4>Sistemas de Administración Hospitalaria S.A.C. — SANNA</h4><p data-es="Seguimiento de sistemas y herramientas de gestión, análisis y documentación de requerimientos e incidencias, coordinación con equipos internos y proveedores, y apoyo en pruebas e implementación de mejoras." data-en="Monitored management systems and business tools, analyzed and documented requirements and incidents, coordinated with internal teams and vendors, and supported testing and implementation of improvements.">Seguimiento de sistemas y herramientas de gestión, análisis y documentación de requerimientos e incidencias, coordinación con equipos internos y proveedores, y apoyo en pruebas e implementación de mejoras.</p><div class="mini-tags"><span>Spring Salud ERP</span><span>QlikView</span><span>Process analysis</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-date">MAY 2025 — AGO 2025</div><div class="experience-card"><div class="experience-meta"><span>WAYRA ST SERVICIOS GENERALES S.A.C.</span></div><h3>Asistente de Sistemas</h3><p data-es="Administración de usuarios, permisos y accesos en Windows, Linux y Odoo; soporte TI mediante tickets y SLA; scripts en Python para automatizar tareas administrativas; instalación y actualización de aplicaciones y apoyo en controles de continuidad y seguridad." data-en="Managed users, permissions and access in Windows, Linux and Odoo; provided IT support through tickets and SLAs; wrote Python scripts for administrative automation; installed and updated applications and supported continuity and security controls.">Administración de usuarios, permisos y accesos en Windows, Linux y Odoo; soporte TI mediante tickets y SLA; scripts en Python para automatizar tareas administrativas; instalación y actualización de aplicaciones y apoyo en controles de continuidad y seguridad.</p><div class="mini-tags"><span>Python</span><span>Windows / Linux</span><span>Odoo</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-date">ABR 2024 — OCT 2024</div><div class="experience-card"><div class="experience-meta"><span>UNIVERSIDAD TECNOLÓGICA DEL PERÚ</span></div><h3>Asistente — Escuela de Postgrado</h3><p data-es="Apoyo en operaciones académicas, gestión de información y registros en PeopleSoft, seguimiento de datos y soporte a usuarios y procesos internos." data-en="Supported academic operations, information management and PeopleSoft records, data tracking, and user support for internal processes.">Apoyo en operaciones académicas, gestión de información y registros en PeopleSoft, seguimiento de datos y soporte a usuarios y procesos internos.</p><div class="mini-tags"><span>PeopleSoft</span><span>Operations</span><span>Data</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-date">AGO 2023 — ENE 2024</div><div class="experience-card"><div class="experience-meta"><span>INETUM ESPAÑA S.A. — SUCURSAL EN PERÚ</span></div><h3>Digitador</h3><p data-es="Procesamiento y validación de información confidencial, control de calidad de datos y cumplimiento de criterios de seguridad, integridad y consistencia." data-en="Processed and validated confidential information, performed data quality checks and followed security, integrity and consistency requirements.">Procesamiento y validación de información confidencial, control de calidad de datos y cumplimiento de criterios de seguridad, integridad y consistencia.</p><div class="mini-tags"><span>Data quality</span><span>Validation</span><span>Confidential data</span></div></div></article>
       </div>
-
     </section>
 
-    <!-- EDUCATION -->
     <section class="section-wrap section-block" id="formacion">
-
-      <div class="section-label">
-        <span>04 / EDUCATION</span>
-        <span class="line"></span>
-      </div>
-
-      <div class="section-heading">
-
-        <div>
-          <p class="eyebrow" data-es="FORMACIÓN ACADÉMICA" data-en="EDUCATION">
-            FORMACIÓN ACADÉMICA
-          </p>
-
-          <h2 data-es="Base académica." data-en="Academic background.">
-            Base académica.
-          </h2>
-        </div>
-
-      </div>
-
-      <div class="education-grid">
-
-        <article class="education-card">
-
-          <span class="education-year">2020 — 2025</span>
-          <span class="education-icon">⌘</span>
-
-          <h3>Ingeniería de Sistemas e Informática</h3>
-
-          <h4>Universidad Tecnológica del Perú — UTP</h4>
-
-          <p
-            data-es="Plan de estudios culminado. Condición de egresado obtenida el 18 de diciembre de 2025, según constancia de egresado."
-            data-en="Completed academic curriculum. Graduate status obtained on December 18, 2025, according to the university graduation statement.">
-
-            Plan de estudios culminado. Condición de egresado obtenida el 18 de diciembre de 2025, según constancia de egresado.
-
-          </p>
-
-          <span class="education-location">LIMA, PERÚ</span>
-
-        </article>
-
-        <article class="education-card">
-
-          <span class="education-year">2015 — 2019</span>
-          <span class="education-icon">◇</span>
-
-          <h3 data-es="Educación Secundaria" data-en="Secondary Education">
-            Educación Secundaria
-          </h3>
-
-          <h4>I.E. Uniciencias</h4>
-
-          <p
-            data-es="Formación secundaria con orientación preuniversitaria."
-            data-en="Secondary education with pre-university preparation.">
-
-            Formación secundaria con orientación preuniversitaria.
-
-          </p>
-
-          <span class="education-location">CHINCHA, PERÚ</span>
-
-        </article>
-
-        <article class="education-card">
-
-          <span class="education-year" data-es="EDUCACIÓN BÁSICA" data-en="BASIC EDUCATION">
-            EDUCACIÓN BÁSICA
-          </span>
-
-          <span class="education-icon">▤</span>
-
-          <h3 data-es="Educación Primaria" data-en="Primary Education">
-            Educación Primaria
-          </h3>
-
-          <h4>I.E. Alas Peruanas</h4>
-
-          <p data-es="Formación académica primaria." data-en="Primary education.">
-            Formación académica primaria.
-          </p>
-
-          <span class="education-location">CHINCHA, PERÚ</span>
-
-        </article>
-
-      </div>
-
+      <div class="section-heading"><div><p class="section-label">05 — EDUCATION</p><h2 data-es="Formación académica" data-en="Education">Formación académica</h2></div><p class="section-intro" data-es="Base académica y aprendizaje continuo en tecnología." data-en="Academic foundation and continuous learning in technology.">Base académica y aprendizaje continuo en tecnología.</p></div>
+      <div class="education-grid"><article class="education-card featured"><span class="education-year">2020 — 2025</span><p class="card-index">UNIVERSITY</p><h3>Universidad Tecnológica del Perú</h3><p data-es="Egresado de Ingeniería de Sistemas e Informática" data-en="Graduate in Systems and Computer Engineering">Egresado de Ingeniería de Sistemas e Informática</p></article><article class="education-card"><span class="education-year">2015 — 2019</span><p class="card-index">SECONDARY</p><h3>I.E. Uniciencias</h3><p>Chincha, Ica</p></article><article class="education-card"><span class="education-year">PRIMARY</span><p class="card-index">FOUNDATION</p><h3>Alas Peruanas</h3><p>Chincha, Ica</p></article></div>
     </section>
 
-    <!-- CERTIFICATIONS -->
     <section class="section-wrap section-block" id="certificaciones">
-
-      <div class="section-label">
-        <span>05 / CERTIFICATIONS</span>
-        <span class="line"></span>
-      </div>
-
-      <div class="section-heading">
-
-        <div>
-          <p class="eyebrow" data-es="FORMACIÓN COMPLEMENTARIA" data-en="PROFESSIONAL DEVELOPMENT">
-            FORMACIÓN COMPLEMENTARIA
-          </p>
-
-          <h2 data-es="Certificaciones y cursos." data-en="Certifications and courses.">
-            Certificaciones y cursos.
-          </h2>
-        </div>
-
-        <p
-          data-es="Formación complementaria en seguridad, programación, sistemas y herramientas tecnológicas."
-          data-en="Additional training in security, programming, systems and technology tools.">
-
-          Formación complementaria en seguridad, programación, sistemas y herramientas tecnológicas.
-
-        </p>
-
-      </div>
-
+      <div class="section-heading"><div><p class="section-label">06 — CERTIFICATIONS</p><h2 data-es="Aprendizaje continuo" data-en="Continuous learning">Aprendizaje continuo</h2></div><p class="section-intro" data-es="Formación complementaria en desarrollo, sistemas, datos y ciberseguridad." data-en="Additional training in development, systems, data and cybersecurity.">Formación complementaria en desarrollo, sistemas, datos y ciberseguridad.</p></div>
       <div class="cert-grid">
-
-        <article class="cert-card featured-cert">
-          <span class="cert-category">CYBERSECURITY</span>
-          <h3>Auditor Interno ISO 27001:2022</h3>
-          <p>Hacker Mentor · 40 horas</p>
-          <span class="cert-date">MAR. 2024</span>
-        </article>
-
-        <article class="cert-card featured-cert">
-          <span class="cert-category">CYBERSECURITY</span>
-          <h3>ISO/IEC 27001:2022 Internal Auditor</h3>
-          <p>CertiProf</p>
-          <span class="cert-date">MAR. 2024</span>
-        </article>
-
-        <article class="cert-card featured-cert">
-          <span class="cert-category">CYBERSECURITY</span>
-          <h3>Ethical Hacker</h3>
-          <p>Cisco Networking Academy</p>
-          <span class="cert-date">ABR. 2025</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">CYBERSECURITY</span>
-          <h3>Cyber Threat Management</h3>
-          <p>Cisco Networking Academy</p>
-          <span class="cert-date">ABR. 2025</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">CYBERSECURITY</span>
-          <h3 data-es="Iniciando en el mundo de la Ciberseguridad"
-            data-en="Introduction to Cybersecurity">
-            Iniciando en el mundo de la Ciberseguridad
-          </h3>
-          <p>Hacker Mentor · 20 horas</p>
-          <span class="cert-date">MAR. 2024</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">PROGRAMMING</span>
-          <h3>Python Essentials 1</h3>
-          <p>Cisco Networking Academy</p>
-          <span class="cert-date">MAY. 2025</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">PROGRAMMING</span>
-          <h3>Python Essentials 2</h3>
-          <p>Cisco Networking Academy</p>
-          <span class="cert-date">MAY. 2025</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">PROGRAMMING</span>
-          <h3>Python 101 for Data Science</h3>
-          <p>Cognitive Class — IBM</p>
-          <span class="cert-date">AGO. 2024</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">DATABASES</span>
-          <h3>Base de Datos MySQL Server</h3>
-          <p>Udemy</p>
-          <span class="cert-date">JUN. 2023</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">SYSTEMS</span>
-          <h3>NDG Linux Unhatched</h3>
-          <p>Cisco Networking Academy</p>
-          <span class="cert-date">ENE. 2024</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">SYSTEMS</span>
-          <h3>Operating Systems Basics</h3>
-          <p>Cisco Networking Academy</p>
-          <span class="cert-date">ABR. 2025</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">DATA</span>
-          <h3>Power BI</h3>
-          <p>Santander Open Academy · 8 horas</p>
-          <span class="cert-date">OCT. 2025</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">ARTIFICIAL INTELLIGENCE</span>
-          <h3>Cursor con Python: desarrollo inteligente con IA</h3>
-          <p>Santander Open Academy · 8 horas</p>
-          <span class="cert-date">OCT. 2025</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">DATA</span>
-          <h3>Intro to Data Science</h3>
-          <p>Cisco Networking Academy</p>
-          <span class="cert-date">ABR. 2025</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">PRODUCTIVITY</span>
-          <h3>Excel Intermedio</h3>
-          <p>Universidad Tecnológica del Perú</p>
-          <span class="cert-date">FEB. 2024</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">PRODUCTIVITY</span>
-          <h3>PowerPoint Intermedio</h3>
-          <p>Campus Romero · 7 horas</p>
-          <span class="cert-date">MAR. 2024</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">PRODUCTIVITY</span>
-          <h3>Word Intermedio</h3>
-          <p>Campus Romero · 8 horas</p>
-          <span class="cert-date">MAR. 2024</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">PROGRAMMING</span>
-          <h3 data-es="Introducción a la Programación"
-            data-en="Introduction to Programming">
-            Introducción a la Programación
-          </h3>
-          <p>Udemy</p>
-          <span class="cert-date">NOV. 2022</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">ACADEMIC SUPPORT</span>
-          <h3 data-es="Asistente de docencia en Algorítmica"
-            data-en="Algorithms Teaching Assistant">
-            Asistente de docencia en Algorítmica
-          </h3>
-          <p>Universidad Tecnológica del Perú</p>
-          <span class="cert-date">FEB. 2024</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">IT SUPPORT</span>
-          <h3 data-es="Especialista de Soporte Técnico"
-            data-en="Technical Support Specialist">
-            Especialista de Soporte Técnico
-          </h3>
-          <p>Universidad Tecnológica del Perú</p>
-          <span class="cert-date">FEB. 2024</span>
-        </article>
-
-        <article class="cert-card">
-          <span class="cert-category">LANGUAGES</span>
-          <h3>English A2 — MCER</h3>
-          <p>Universidad Tecnológica del Perú</p>
-          <span class="cert-date">FEB. 2024</span>
-        </article>
-
+        <article class="cert-card"><span>01</span><h3>Ethical Hacker</h3><p>Cisco Networking Academy · 2025</p></article>
+        <article class="cert-card"><span>02</span><h3>Cyber Threat Management</h3><p>Cisco Networking Academy · 2025</p></article>
+        <article class="cert-card"><span>03</span><h3>Python Essentials 1 & 2</h3><p>Cisco Networking Academy · 2025</p></article>
+        <article class="cert-card"><span>04</span><h3>Operating Systems Basics</h3><p>Cisco Networking Academy · 2025</p></article>
+        <article class="cert-card"><span>05</span><h3>Introduction to Data Science</h3><p>Cisco Networking Academy · 2025</p></article>
+        <article class="cert-card"><span>06</span><h3>Auditor Interno ISO/IEC 27001:2022</h3><p>CertiProf · 2024</p></article>
+        <article class="cert-card"><span>07</span><h3>Auditor Interno ISO 27001:2022</h3><p>Hacker Mentor · 40 h · 2024</p></article>
+        <article class="cert-card"><span>08</span><h3>Iniciando en el mundo de la Ciberseguridad</h3><p>Hacker Mentor · 20 h · 2024</p></article>
+        <article class="cert-card"><span>09</span><h3>NDG Linux Unhatched</h3><p>Cisco Networking Academy · 2024</p></article>
+        <article class="cert-card"><span>10</span><h3>Power BI</h3><p>Santander · 8 h · 2025</p></article>
+        <article class="cert-card"><span>11</span><h3>Cursor con Python: desarrollo inteligente con IA</h3><p>Santander · 8 h · 2025</p></article>
+        <article class="cert-card"><span>12</span><h3>Python 101 for Data Science</h3><p>IBM Cognitive Class · 2024</p></article>
+        <article class="cert-card"><span>13</span><h3>MySQL Server</h3><p>Udemy · 2023</p></article>
+        <article class="cert-card"><span>14</span><h3>Introducción a la Programación</h3><p>Udemy · 2022</p></article>
+        <article class="cert-card"><span>15</span><h3>Excel Intermedio</h3><p>UTP · 2024</p></article>
+        <article class="cert-card"><span>16</span><h3>Asistente de docencia en Algorítmica</h3><p>UTP · 2024</p></article>
+        <article class="cert-card"><span>17</span><h3>Especialista de Soporte Técnico</h3><p>UTP · 2024</p></article>
+        <article class="cert-card"><span>18</span><h3>Inglés A2 MCER</h3><p>UTP · 2024</p></article>
+        <article class="cert-card"><span>19</span><h3>PowerPoint Intermedio</h3><p>Campus Romero · 2024</p></article>
+        <article class="cert-card"><span>20</span><h3>Word Intermedio</h3><p>Campus Romero · 2024</p></article>
       </div>
-
-      <p class="cert-note"
-        data-es="Las certificaciones y cursos se presentan según la información proporcionada. Los documentos originales pueden ser solicitados para validación."
-        data-en="Certifications and courses are listed based on the information provided. Original documents may be requested for verification.">
-
-        Las certificaciones y cursos se presentan según la información proporcionada. Los documentos originales pueden ser solicitados para validación.
-
-      </p>
-
     </section>
 
-    <!-- PRINCIPLES -->
-    <section class="section-wrap section-block principles">
-
-      <div class="section-label">
-        <span>06 / APPROACH</span>
-        <span class="line"></span>
-      </div>
-
-      <div class="principle-row">
-
-        <div>
-          <p class="eyebrow" data-es="MI ENFOQUE" data-en="MY APPROACH">
-            MI ENFOQUE
-          </p>
-
-          <h2
-            data-es="La tecnología debe resolver problemas. La seguridad debe acompañarla."
-            data-en="Technology should solve problems. Security should be part of the process.">
-
-            La tecnología debe resolver problemas. La seguridad debe acompañarla.
-
-          </h2>
-        </div>
-
-        <div class="principle-list">
-
-          <p>
-            <b>01</b>
-            <span data-es="Seguridad desde el diseño" data-en="Security by design">
-              Seguridad desde el diseño
-            </span>
-          </p>
-
-          <p>
-            <b>02</b>
-            <span data-es="Automatización responsable" data-en="Responsible automation">
-              Automatización responsable
-            </span>
-          </p>
-
-          <p>
-            <b>03</b>
-            <span data-es="Calidad y validación técnica" data-en="Quality and technical validation">
-              Calidad y validación técnica
-            </span>
-          </p>
-
-          <p>
-            <b>04</b>
-            <span data-es="Aprendizaje continuo" data-en="Continuous learning">
-              Aprendizaje continuo
-            </span>
-          </p>
-
-          <p>
-            <b>05</b>
-            <span data-es="Innovación e integración tecnológica" data-en="Innovation and technology integration">
-              Innovación e integración tecnológica
-            </span>
-          </p>
-
-        </div>
-
-      </div>
-
+    <section class="section-wrap section-block principles-section">
+      <div class="section-heading"><div><p class="section-label">07 — WORKING PRINCIPLES</p><h2 data-es="Cómo construyo" data-en="How I build">Cómo construyo</h2></div><p class="section-intro" data-es="La tecnología importa tanto como la forma responsable de desarrollarla." data-en="Technology matters as much as the responsible way it is developed.">La tecnología importa tanto como la forma responsable de desarrollarla.</p></div>
+      <div class="principles-list"><div><span>01</span><h3>Analizar antes de construir</h3><p>Entender el problema y sus restricciones.</p></div><div><span>02</span><h3>Prototipar y experimentar</h3><p>Validar ideas con pruebas controladas.</p></div><div><span>03</span><h3>Seguridad desde el diseño</h3><p>Proteger datos, sistemas y usuarios.</p></div><div><span>04</span><h3>Documentar y mejorar</h3><p>Aprender de resultados verificables.</p></div></div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section-wrap section-block contact" id="contacto">
-
-      <div class="section-label">
-        <span>07 / LET'S CONNECT</span>
-        <span class="line"></span>
-      </div>
-
-      <div class="contact-panel">
-
-        <p class="eyebrow"
-          data-es="CONSTRUYAMOS CONEXIONES"
-          data-en="LET'S BUILD CONNECTIONS">
-          CONSTRUYAMOS CONEXIONES
-        </p>
-
-        <h2
-          data-es="La innovación comienza cuando conectamos ideas y talento."
-          data-en="Innovation begins when we connect ideas and talent.">
-
-          La innovación comienza cuando conectamos ideas y talento.
-
-        </h2>
-
-        <p
-          data-es="Estoy abierto a conectar con profesionales, equipos y organizaciones interesados en tecnología, ciberseguridad, DevSecOps, desarrollo de software e innovación. Será un gusto intercambiar conocimientos y explorar nuevas oportunidades."
-          data-en="I am open to connecting with professionals, teams and organizations interested in technology, cybersecurity, DevSecOps, software development and innovation. I welcome the opportunity to exchange knowledge and explore new opportunities.">
-
-          Estoy abierto a conectar con profesionales, equipos y organizaciones interesados en tecnología, ciberseguridad, DevSecOps, desarrollo de software e innovación. Será un gusto intercambiar conocimientos y explorar nuevas oportunidades.
-
-        </p>
-
-        <div class="contact-actions">
-
-          <a class="button button-primary"
-            href="https://www.linkedin.com/in/gianfrancochavez/"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            <span>LinkedIn</span>
-            <span>↗</span>
-
-          </a>
-
-        </div>
-
-        <div class="contact-signature">
-          <span class="signature-line"></span>
-
-        </div>
-
-      </div>
-
-    </section>
-
+    <section class="section-wrap contact-section" id="contacto"><div class="contact-panel"><div><p class="section-label">08 — LET'S CONNECT</p><h2 data-es="¿Construimos algo extraordinario?" data-en="Shall we build something extraordinary?">¿Construimos algo extraordinario?</h2><p data-es="Estoy abierto a conectar, compartir ideas y explorar oportunidades profesionales." data-en="I am open to connecting, sharing ideas and exploring professional opportunities.">Estoy abierto a conectar, compartir ideas y explorar oportunidades profesionales.</p></div><a class="button button-primary" href="https://www.linkedin.com/in/gianfrancochavez/" target="_blank" rel="noopener noreferrer">Conectar por LinkedIn <span>↗</span></a><div class="contact-decoration" aria-hidden="true">GC</div></div></section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer section-wrap">
-
-    <a class="brand" href="#inicio">
-      <span class="brand-mark">GC</span>
-      <span>GIANFRANCO<span class="brand-dot">.</span></span>
-    </a>
-
-    <p>
-      © <span id="year"></span> Gianfranco Chavez Chunga.
-    </p>
-
-    <a href="#inicio" class="back-top"
-      data-es="VOLVER ARRIBA ↑"
-      data-en="BACK TO TOP ↑">
-      VOLVER ARRIBA ↑
-    </a>
-
-  </footer>
-
+  <footer class="footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark">GC</span><span class="brand-name">GIANFRANCO<small>CHAVEZ</small></span></a><p>© <span id="year"></span> Gianfranco Chavez · Designed with curiosity & technology.</p><a class="back-top" href="#inicio" aria-label="Volver arriba">↑</a></footer>
 </body>
 </html>
