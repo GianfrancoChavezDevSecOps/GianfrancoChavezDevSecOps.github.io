@@ -1,332 +1,165 @@
+(() => {
+  "use strict";
 
-"use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const languageKey = "gianfrancoPortfolioLanguage";
+  const mobileBreakpoint = 820;
 
-/* =========================================================
-   GIANFRANCO CHAVEZ — PORTFOLIO
-   JavaScript principal
-   Sin ilustraciones, canvas ni partículas.
-========================================================= */
+  function updateYear() {
+    const year = $("#year");
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
 
-document.addEventListener("DOMContentLoaded", () => {
-    initYear();
-    initLanguage();
-    initMobileMenu();
-    initRevealAnimations();
-    initActiveNavigation();
-    initBackToTop();
-});
-
-/* =========================================================
-   1. AÑO AUTOMÁTICO
-========================================================= */
-
-function initYear() {
-    const yearElement = document.getElementById("year");
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
+  // Change only the direct text node so icons and nested spans remain intact.
+  function setDirectText(element, value) {
+    const textNode = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+    if (textNode) {
+      textNode.nodeValue = value;
+    } else {
+      element.insertBefore(document.createTextNode(value), element.firstChild);
     }
-}
+  }
 
-/* =========================================================
-   2. CAMBIO DE IDIOMA
-========================================================= */
+  function setupLanguage() {
+    const button = $("#languageToggle");
+    if (!button) return;
 
-function initLanguage() {
-    const languageButton = document.getElementById("languageToggle");
-
-    if (!languageButton) return;
-
-    const supportedLanguages = ["es", "en"];
-    let currentLanguage = "es";
-
+    let language = "es";
     try {
-        const savedLanguage = localStorage.getItem(
-            "gianfrancoPortfolioLanguage"
-        );
+      const stored = localStorage.getItem(languageKey);
+      if (stored === "es" || stored === "en") language = stored;
+    } catch (_) {}
 
-        if (supportedLanguages.includes(savedLanguage)) {
-            currentLanguage = savedLanguage;
-        }
-    } catch (error) {
-        console.warn("No se pudo recuperar el idioma guardado.");
-    }
+    const applyLanguage = (nextLanguage) => {
+      language = nextLanguage === "en" ? "en" : "es";
 
-    function updateLanguage(language) {
-        if (!supportedLanguages.includes(language)) return;
+      $$("[data-es][data-en]").forEach((element) => {
+        setDirectText(element, element.dataset[language]);
+      });
 
-        currentLanguage = language;
-        document.documentElement.lang = language;
+      document.documentElement.lang = language;
+      button.textContent = language === "es" ? "EN" : "ES";
+      button.setAttribute("aria-label", language === "es" ? "Switch to English" : "Cambiar a español");
 
-        document.querySelectorAll("[data-es][data-en]").forEach(element => {
-            const translatedText = element.getAttribute(
-                `data-${language}`
-            );
+      const menuButton = $("#menuToggle");
+      if (menuButton && !$("#nav")?.classList.contains("open")) {
+        menuButton.setAttribute("aria-label", language === "es" ? "Abrir menú" : "Open menu");
+      }
 
-            if (translatedText === null) return;
+      try { localStorage.setItem(languageKey, language); } catch (_) {}
+    };
 
-            // Actualiza únicamente el texto directo para conservar iconos
-            // y otros elementos HTML internos.
-            const textNode = Array.from(element.childNodes).find(
-                node => node.nodeType === Node.TEXT_NODE &&
-                    node.textContent.trim() !== ""
-            );
+    button.addEventListener("click", () => applyLanguage(language === "es" ? "en" : "es"));
+    applyLanguage(language);
+  }
 
-            if (textNode) {
-                const leadingSpace = textNode.textContent.match(/^\s*/)?.[0] || "";
-                const trailingSpace = textNode.textContent.match(/\s*$/)?.[0] || "";
+  function setupMobileMenu() {
+    const button = $("#menuToggle");
+    const nav = $("#nav");
+    if (!button || !nav) return;
 
-                textNode.textContent =
-                    leadingSpace + translatedText + trailingSpace;
-            } else if (element.children.length === 0) {
-                element.textContent = translatedText;
-            }
-        });
+    const closeMenu = () => {
+      nav.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", document.documentElement.lang === "en" ? "Open menu" : "Abrir menú");
+      button.textContent = "☰";
+    };
 
-        languageButton.textContent =
-            language === "es" ? "EN" : "ES";
+    const openMenu = () => {
+      nav.classList.add("open");
+      button.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-label", document.documentElement.lang === "en" ? "Close menu" : "Cerrar menú");
+      button.textContent = "✕";
+    };
 
-        languageButton.setAttribute(
-            "aria-label",
-            language === "es"
-                ? "Cambiar idioma a inglés"
-                : "Change language to Spanish"
-        );
-
-        try {
-            localStorage.setItem(
-                "gianfrancoPortfolioLanguage",
-                language
-            );
-        } catch (error) {
-            console.warn("No se pudo guardar la preferencia de idioma.");
-        }
-    }
-
-    languageButton.addEventListener("click", () => {
-        const nextLanguage = currentLanguage === "es" ? "en" : "es";
-        updateLanguage(nextLanguage);
+    button.setAttribute("aria-controls", "nav");
+    button.addEventListener("click", () => {
+      nav.classList.contains("open") ? closeMenu() : openMenu();
     });
 
-    updateLanguage(currentLanguage);
-}
-
-/* =========================================================
-   3. MENÚ MÓVIL
-========================================================= */
-
-function initMobileMenu() {
-    const menuButton = document.getElementById("menuToggle");
-    const navigation = document.getElementById("nav");
-
-    if (!menuButton || !navigation) return;
-
-    function closeMenu() {
-        navigation.classList.remove("active");
-        menuButton.classList.remove("active");
-
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Abrir menú");
-
-        document.body.classList.remove("menu-open");
-    }
-
-    function openMenu() {
-        navigation.classList.add("active");
-        menuButton.classList.add("active");
-
-        menuButton.setAttribute("aria-expanded", "true");
-        menuButton.setAttribute("aria-label", "Cerrar menú");
-
-        document.body.classList.add("menu-open");
-    }
-
-    menuButton.setAttribute("aria-expanded", "false");
-
-    menuButton.addEventListener("click", () => {
-        const isOpen = navigation.classList.contains("active");
-
-        if (isOpen) {
-            closeMenu();
-        } else {
-            openMenu();
-        }
+    $$('a[href^="#"]', nav).forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
     });
-
-    navigation.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", closeMenu);
+    document.addEventListener("click", (event) => {
+      if (nav.classList.contains("open") && !nav.contains(event.target) && !button.contains(event.target)) {
+        closeMenu();
+      }
     });
-
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            closeMenu();
-        }
-    });
-
-    document.addEventListener("click", event => {
-        const clickedInsideMenu = navigation.contains(event.target);
-        const clickedButton = menuButton.contains(event.target);
-
-        if (!clickedInsideMenu && !clickedButton) {
-            closeMenu();
-        }
-    });
-
     window.addEventListener("resize", () => {
-        if (window.innerWidth > 900) {
-            closeMenu();
-        }
-    });
-}
+      if (window.innerWidth > mobileBreakpoint) closeMenu();
+    }, { passive: true });
+  }
 
-/* =========================================================
-   4. ANIMACIONES DE APARICIÓN
-========================================================= */
-
-function initRevealAnimations() {
-    const elements = document.querySelectorAll(
-        ".section-block, " +
-        ".skill-card, " +
-        ".project-feature, " +
-        ".concept-card, " +
-        ".timeline-item, " +
-        ".education-card, " +
-        ".cert-card, " +
-        ".contact-panel"
-    );
-
-    if (!elements.length) return;
-
-    // Evita animaciones si el usuario las ha desactivado.
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
+  function setupReveal() {
+    const targets = $$(".section-block, .skill-card, .project-feature, .concept-card, .timeline-item, .education-card, .cert-card, .contact-panel");
     if (reducedMotion || !("IntersectionObserver" in window)) {
-        elements.forEach(element => {
-            element.classList.add("is-visible");
-        });
-
-        return;
+      targets.forEach((element) => element.classList.add("visible"));
+      return;
     }
 
-    const observer = new IntersectionObserver(
-        (entries, currentObserver) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-
-                entry.target.classList.add("is-visible");
-                currentObserver.unobserve(entry.target);
-            });
-        },
-        {
-            threshold: 0.12,
-            rootMargin: "0px 0px -40px 0px"
-        }
-    );
-
-    elements.forEach(element => {
-        observer.observe(element);
+    targets.forEach((element, index) => {
+      element.classList.add("reveal");
+      if (element.matches(".skill-card, .concept-card, .cert-card")) {
+        element.style.transitionDelay = `${Math.min(index % 4, 3) * 65}ms`;
+      }
     });
-}
 
-/* =========================================================
-   5. NAVEGACIÓN ACTIVA
-========================================================= */
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        currentObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -28px 0px" });
 
-function initActiveNavigation() {
-    const navigationLinks = document.querySelectorAll(
-        "#nav a[href^='#']"
-    );
+    targets.forEach((element) => observer.observe(element));
+  }
 
-    if (!navigationLinks.length) return;
+  function setupActiveNavigation() {
+    const links = $$("#nav a[href^='#']");
+    const sections = links.map((link) => $(link.getAttribute("href"))).filter(Boolean);
+    if (!("IntersectionObserver" in window) || !sections.length) return;
 
-    const sections = Array.from(navigationLinks)
-        .map(link => {
-            const id = link.getAttribute("href");
-
-            if (!id || id === "#") return null;
-
-            return document.querySelector(id);
-        })
-        .filter(Boolean);
-
-    if (!sections.length) return;
-
-    function updateActiveLink(sectionId) {
-        navigationLinks.forEach(link => {
-            const isActive =
-                link.getAttribute("href") === `#${sectionId}`;
-
-            link.classList.toggle("active", isActive);
-
-            if (isActive) {
-                link.setAttribute("aria-current", "location");
-            } else {
-                link.removeAttribute("aria-current");
-            }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((link) => {
+          if (link.getAttribute("href") === `#${entry.target.id}`) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
         });
-    }
+      });
+    }, { rootMargin: "-32% 0px -58% 0px", threshold: 0 });
 
-    if (!("IntersectionObserver" in window)) return;
+    sections.forEach((section) => observer.observe(section));
+  }
 
-    const observer = new IntersectionObserver(
-        entries => {
-            const visibleSections = entries
-                .filter(entry => entry.isIntersecting)
-                .sort(
-                    (a, b) =>
-                        b.intersectionRatio - a.intersectionRatio
-                );
+  function setupBackToTop() {
+    const button = $(".back-top");
+    if (!button) return;
+    const update = () => button.classList.toggle("is-visible", window.scrollY > 500);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
 
-            if (visibleSections.length) {
-                updateActiveLink(visibleSections[0].target.id);
-            }
-        },
-        {
-            rootMargin: "-20% 0px -65% 0px",
-            threshold: [0, 0.15, 0.3, 0.5]
-        }
-    );
 
-    sections.forEach(section => observer.observe(section));
-}
+  function initialize() {
+    updateYear();
+    setupLanguage();
+    setupMobileMenu();
+    setupReveal();
+    setupActiveNavigation();
+    setupBackToTop();
+  }
 
-/* =========================================================
-   6. BOTÓN VOLVER ARRIBA
-========================================================= */
-
-function initBackToTop() {
-    const backButton = document.querySelector(".back-top");
-
-    if (!backButton) return;
-
-    function updateButton() {
-        const shouldShow = window.scrollY > 450;
-
-        backButton.classList.toggle("is-visible", shouldShow);
-        backButton.setAttribute(
-            "aria-hidden",
-            String(!shouldShow)
-        );
-
-        backButton.tabIndex = shouldShow ? 0 : -1;
-    }
-
-    window.addEventListener("scroll", updateButton, {
-        passive: true
-    });
-
-    backButton.addEventListener("click", event => {
-        event.preventDefault();
-
-        window.scrollTo({
-            top: 0,
-            behavior: window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches ? "auto" : "smooth"
-        });
-    });
-
-    updateButton();
-});
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
